@@ -1,0 +1,12 @@
+services:
+  frontend:
+    image: earthlydn/frontend
+    ports:
+      - 5001:5001
+    container_name: frontend
+  
+  backend:
+    image: earthlydn/backend
+    ports:
+      - 8080:8080
+    container_name: backend
