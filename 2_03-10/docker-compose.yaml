@@ -11,9 +11,20 @@ services:
       - 8080:8080
     environment:
       REDIS_HOST: redis
+      POSTGRES_HOST: db
     container_name: backend
 
 
   redis:
     image: redis
-    
+   
+  db:
+   image: postgres:18
+   restart: unless-stopped
+   environment: 
+    POSTGRES_PASSWORD: postgres
+   volumes:
+     - database:/var/lib/postgresql
+   container_name: db
+volumes:
+  database: 
